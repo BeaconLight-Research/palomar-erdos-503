@@ -380,15 +380,15 @@ private lemma lisonekAB_dist_sq {s : Finset (Fin 9)} (hs : s.card = 2) (m : Fin 
     · have : (Finset.univ.filter fun k : Fin 9 => k ∈ s ∧ k = m) = {m} := by
         ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
         exact ⟨fun h => h.2, fun h => ⟨h ▸ hm, h⟩⟩
-      rw [this, Finset.card_singleton, if_pos hm]
+      rw [this, Finset.card_singleton, ite_eq_left hm]
     · have : (Finset.univ.filter fun k : Fin 9 => k ∈ s ∧ k = m) = ∅ := by
         ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty,
           iff_false, not_and]; intro hks hkm; exact hm (hkm ▸ hks)
-      rw [this, Finset.card_empty, if_neg hm]
+      rw [this, Finset.card_empty, ite_eq_right hm]
   rw [hcm]
   by_cases hm : m ∈ s
-  · right; rw [if_pos hm]; norm_num
-  · left; rw [if_neg hm]; norm_num
+  · right; rw [ite_eq_left hm]; norm_num
+  · left; rw [ite_eq_right hm]; norm_num
 
 /-- Lisoněk's 45-point purely rational 2-distance set in the hyperplane `∑ x_k = 2` of `ℝ^9`. -/
 private noncomputable def lisonek45 : Finset (ℝ^9) :=
@@ -534,10 +534,10 @@ private lemma schlafliV_injective :
   subst hσ
   have hm : schlafliV σ₁ m₁ m₁.castSucc = schlafliV σ₁ m₂ m₁.castSucc :=
     congrFun (congrArg (WithLp.equiv 2 (Fin 7 → ℝ)) h) m₁.castSucc
-  rw [schlafliV_castSucc, schlafliV_castSucc, if_pos rfl] at hm
+  rw [schlafliV_castSucc, schlafliV_castSucc, ite_eq_left rfl] at hm
   by_contra hne
   have hmne : m₁ ≠ m₂ := fun heq => hne (by rw [heq])
-  rw [if_neg hmne] at hm
+  rw [ite_eq_right hmne] at hm
   norm_num at hm
 
 private lemma schlafliU_hyp {s : Finset (Fin 6)} (hs : s.card = 2) :
@@ -621,8 +621,8 @@ private lemma schlafliVV_dist_sq (σ₁ σ₂ : Bool) (m₁ m₂ : Fin 6) (hne :
     simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq']
     simp only [Finset.mem_univ, ↓reduceIte]
     by_cases hσ : σ₁ = σ₂
-    · left; rw [if_pos hσ]; norm_num
-    · right; rw [if_neg hσ]; norm_num
+    · left; rw [ite_eq_left hσ]; norm_num
+    · right; rw [ite_eq_right hσ]; norm_num
 
 private lemma schlafliUV_dist_sq (s : Finset (Fin 6)) (σ : Bool) (m : Fin 6) :
     dist (schlafliU s) (schlafliV σ m) ^ 2 = 2 ∨ dist (schlafliU s) (schlafliV σ m) ^ 2 = 4 := by
@@ -647,15 +647,15 @@ private lemma schlafliUV_dist_sq (s : Finset (Fin 6)) (σ : Bool) (m : Fin 6) :
     · have : (Finset.univ.filter fun k : Fin 6 => k ∈ s ∧ k = m) = {m} := by
         ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
         exact ⟨fun h => h.2, fun h => ⟨h ▸ hm, h⟩⟩
-      rw [this, Finset.card_singleton, if_pos hm]
+      rw [this, Finset.card_singleton, ite_eq_left hm]
     · have : (Finset.univ.filter fun k : Fin 6 => k ∈ s ∧ k = m) = ∅ := by
         ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty,
           iff_false, not_and]; intro hks hkm; exact hm (hkm ▸ hks)
-      rw [this, Finset.card_empty, if_neg hm]
+      rw [this, Finset.card_empty, ite_eq_right hm]
   rw [hcm]
   by_cases hm : m ∈ s
-  · right; rw [if_pos hm]; norm_num
-  · left; rw [if_neg hm]; norm_num
+  · right; rw [ite_eq_left hm]; norm_num
+  · left; rw [ite_eq_right hm]; norm_num
 
 private lemma schlafliU_center_dist_sq {s : Finset (Fin 6)} (hs : s.card = 2) :
     dist (schlafliU s) schlafliCenter ^ 2 = 4 / 3 := by

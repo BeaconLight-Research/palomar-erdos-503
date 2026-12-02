@@ -91,7 +91,7 @@ automation:
       models: []
       framework: "n/a"
       tool_setup: >-
-        Lean 4.33.1 and Mathlib with interactive proof checking, isometric hyperplane embedding
+        Lean 4.35.0 and Mathlib with interactive proof checking, isometric hyperplane embedding
         lemmas, and explicit finite-set constructions.
       cost:
         wall_time: "completed in 2026"
@@ -100,7 +100,7 @@ automation:
       prompting_notes: "n/a"
   spend_usd: "not tracked"
   notes: >-
-    Verified mechanically with Lean 4.33.1 (`lake --wfail build`) and standard-axiom checks
+    Verified mechanically with Lean 4.35.0 (`lake --wfail build`) and standard-axiom checks
     (`propext`, `Classical.choice`, `Quot.sound` only).
 
 fidelity:

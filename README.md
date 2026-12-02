@@ -15,7 +15,7 @@ All theorems are exported from `Solution.lean` and matched against `Challenge.le
 
 ## Verification
 
-- **Toolchain:** `leanprover/lean4:v4.33.1` with Mathlib `v4.33.1`
+- **Toolchain:** `leanprover/lean4:v4.35.0` with Mathlib `v4.35.0`
 - **Build:** `lake --wfail build` (`0` errors, `0` warnings)
 - **Axioms:** standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`); `0` `sorry` in `Erdos503Lower` and `Solution`, `0` `admit`, `0` `native_decide`
 
