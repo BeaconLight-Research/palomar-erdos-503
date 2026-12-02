@@ -1,0 +1,25 @@
+name = "palomar_erdos_503"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Erdos503Lower", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Erdos503Lower"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

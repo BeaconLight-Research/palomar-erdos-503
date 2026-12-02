@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 503: General and Tight Lower Bounds for Isosceles Sets in ℝⁿ in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of general and tight lower bounds for
+    Erdős Problem 503 on isosceles subsets A of R^n (where every three distinct points form an
+    isosceles triangle). Proves the verbatim upstream statement Erdos503.erdos_503.variants.lower_bound
+    from google-deepmind/formal-conjectures (|A| >= (n + 1).choose 2 for all n), the tightened
+    general lower bound Erdos503.erdos_503.variants.lower_bound_plus_one (|A| >= (n + 1).choose 2 + 1
+    via regular simplex edge midpoints plus their centroid), the tight R^6 lower bound
+    Erdos503.erdos_503.variants.R6_lower (|A| >= 28 via the 27 vertices of the Schlafli polytope
+    2_{21} plus its circumcenter), and the tight R^8 lower bound Erdos503.erdos_503.variants.R8_lower
+    (|A| >= 45 via Lisonek's 45-point purely rational two-distance set in the hyperplane sum x_k = 2
+    of R^9). Combined with Blokhuis's (1984) upper bound (n + 2).choose 2, the R^6 and R^8
+    constructions establish the exact values 28 and 45 in dimensions 6 and 8.
+  authors:
+    - name: "Drew Garman"
+      github: "idirectships"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "Drew Garman"
+      github: "idirectships"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D05", "51K05"]
+
+sources:
+  - title: "Erdős Problem 503"
+    authors:
+      - "Thomas Bloom"
+    id: "Erdos-Problem-503"
+    type: "website"
+    location: "https://www.erdosproblems.com/503"
+    relationship: "formalizes"
+    note: >-
+      Erdős Problems database entry for Problem 503 recording the general C(n+1, 2) lower bound
+      observed by Ryan Alweiss via simplex edge midpoints e_i + e_j in R^(n+1).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "New maximal two-distance sets"
+    authors:
+      - "Petr Lisoněk"
+    id: "doi:10.1006/jcta.1997.2749"
+    type: "paper"
+    location: "https://doi.org/10.1006/jcta.1997.2749"
+    relationship: "formalizes"
+    note: >-
+      J. Combin. Theory Ser. A 77 (1997), no. 2, 318-338. Constructs the maximal 45-point
+      two-distance set in R^8 (embedded in Q^9 on sum x_k = 2) and discusses the 27-point
+      spherical two-distance set (Schlafli polytope 2_{21}) in R^6.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Few-distance sets"
+    authors:
+      - "Aart Blokhuis"
+    id: "CWI-Tract-7-Blokhuis-1984"
+    type: "book"
+    location: "https://ir.cwi.nl/pub/13142"
+    relationship: "background"
+    note: >-
+      CWI Tract 7, Centrum voor Wiskunde en Informatica, Amsterdam, 1984, iv+70 pp. Establishes
+      the general upper bound (n + 2).choose 2, which is matched tightly by the 28-point R^6 and
+      45-point R^8 constructions formalized here.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/ErdosProblems/503.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions Set.Triplewise, IsIsosceles, Set.IsIsosceles and the theorem declaration
+      Erdos503.erdos_503.variants.lower_bound match google-deepmind/formal-conjectures commit
+      fd5737c67684dc91279cdb2d54f7627e5e924b3c verbatim.
+
+status:
+  scope: >-
+    Proves Erdos503.erdos_503.variants.lower_bound (verbatim upstream signature for all n : Nat),
+    Erdos503.erdos_503.variants.lower_bound_plus_one ((n + 1).choose 2 + 1 for all n : Nat),
+    Erdos503.erdos_503.variants.R6_lower (28 in R^6), and Erdos503.erdos_503.variants.R8_lower
+    (45 in R^8), without sorry, native_decide, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Lean 4.33.1 and Mathlib with interactive proof checking, isometric hyperplane embedding
+        lemmas, and explicit finite-set constructions.
+      cost:
+        wall_time: "completed in 2026"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Verified mechanically with Lean 4.33.1 (`lake --wfail build`) and standard-axiom checks
+    (`propext`, `Classical.choice`, `Quot.sound` only).
+
+fidelity:
+  divergences: >-
+    The definitions Set.Triplewise, IsIsosceles, Set.IsIsosceles, and theorem declaration
+    Erdos503.erdos_503.variants.lower_bound match google-deepmind/formal-conjectures commit
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks (`lake --wfail build` with 0 errors and 0 warnings) and standard-axiom verification.
+    No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Erdos503"
+  statements:
+    - source: "FormalConjectures ErdosProblems/503.lean (Alweiss lower bound)"
+      lean: "Erdos503.erdos_503.variants.lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Erdos503.erdos_503.variants.lower_bound from
+        FormalConjectures/ErdosProblems/503.lean at commit
+        fd5737c67684dc91279cdb2d54f7627e5e924b3c; proved for all n : Nat using only
+        [propext, Classical.choice, Quot.sound].
+    - source: "Simplex edge midpoints + centroid construction"
+      lean: "Erdos503.erdos_503.variants.lower_bound_plus_one"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Tightened general lower bound (n + 1).choose 2 + 1 for every n : Nat, adjoining the
+        equidistant centroid to the simplex edge midpoints (and {0}, {0, 1} for n = 0, 1).
+    - source: "Schlafli polytope 2_{21} + circumcenter in R^6"
+      lean: "Erdos503.erdos_503.variants.R6_lower"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        28-point isosceles set in R^6 obtained by embedding the 27-vertex spherical two-distance
+        Schlafli polytope together with its circumcenter from the hyperplane sum_{k<6} x_k = 2
+        in R^7. Matches Blokhuis's upper bound C(8, 2) = 28.
+    - source: "Lisonek (1997), 45-point two-distance set in R^8"
+      lean: "Erdos503.erdos_503.variants.R8_lower"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        45-point isosceles set in R^8 obtained by embedding Lisonek's purely rational 36 + 9
+        two-distance set from the hyperplane sum x_k = 2 in R^9. Matches Blokhuis's upper bound
+        C(10, 2) = 45.
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter layout, and statement definitions from
+  Google DeepMind's Formal Conjectures repository (Apache-2.0).
