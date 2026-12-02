@@ -6,22 +6,24 @@ project:
   description: >-
     A complete, sorry-free Lean 4 / Mathlib formalization of general and tight lower bounds for
     Erdős Problem 503 on isosceles subsets A of R^n (where every three distinct points form an
-    isosceles triangle). Proves the verbatim upstream statement Erdos503.erdos_503.variants.lower_bound
-    from google-deepmind/formal-conjectures (|A| >= (n + 1).choose 2 for all n), the tightened
-    general lower bound Erdos503.erdos_503.variants.lower_bound_plus_one (|A| >= (n + 1).choose 2 + 1
-    via regular simplex edge midpoints plus their centroid), the tight R^6 lower bound
+    isosceles triangle). Proves the upstream statement Erdos503.erdos_503.variants.lower_bound
+    matching google-deepmind/formal-conjectures commit fd5737c67684dc91279cdb2d54f7627e5e924b3c
+    verbatim (|A| >= (n + 1).choose 2 for all n, using the existential witness formulation
+    `∃ m ∈ S, ...` rather than older `sSup S` revisions), together with three local extensions
+    not in upstream 503.lean: the tightened general lower bound
+    Erdos503.erdos_503.variants.lower_bound_plus_one (|A| >= (n + 1).choose 2 + 1 via regular
+    simplex edge midpoints plus their centroid), the tight R^6 lower bound
     Erdos503.erdos_503.variants.R6_lower (|A| >= 28 via the 27 vertices of the Schlafli polytope
-    2_{21} plus its circumcenter), and the tight R^8 lower bound Erdos503.erdos_503.variants.R8_lower
-    (|A| >= 45 via Lisonek's 45-point purely rational two-distance set in the hyperplane sum x_k = 2
-    of R^9). Combined with Blokhuis's (1984) upper bound (n + 2).choose 2, the R^6 and R^8
-    constructions establish the exact values 28 and 45 in dimensions 6 and 8.
+    2_{21} plus its circumcenter), and the tight R^8 lower bound
+    Erdos503.erdos_503.variants.R8_lower (|A| >= 45 via Lisonek's 45-point purely rational
+    two-distance set in the hyperplane sum x_k = 2 of R^9). Combined with Blokhuis's (1984) upper
+    bound (n + 2).choose 2, the R^6 and R^8 constructions establish the exact values 28 and 45 in
+    dimensions 6 and 8.
   authors:
-    - name: "Drew Garman"
-      github: "idirectships"
+    - "Drew Garman (@idirectships)"
   license: "MIT"
   responsible_maintainers:
-    - name: "Drew Garman"
-      github: "idirectships"
+    - "Drew Garman (@idirectships)"
 
 classification:
   arxiv: ["math.CO", "math.MG"]
@@ -83,32 +85,34 @@ status:
     (45 in R^8), without sorry, native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
-    - method: "manual"
-      models: []
-      framework: "n/a"
+    - method: "agent"
+      models: ["claude-opus-4-6", "gpt-5.4"]
+      framework: "Lean 4 / Mathlib interactive proof development"
       tool_setup: >-
-        Lean 4.35.0 and Mathlib with interactive proof checking, isometric hyperplane embedding
-        lemmas, and explicit finite-set constructions.
+        AI-assisted proof engineering verified mechanically with Lean 4.35.0 and Mathlib, using
+        isometric hyperplane embedding lemmas and explicit finite-set constructions.
       cost:
         wall_time: "completed in 2026"
         spend_usd: "not tracked"
         hardware: "local workstation"
-      prompting_notes: "n/a"
+      prompting_notes: "Iterative human-directed AI proof synthesis and kernel verification."
   spend_usd: "not tracked"
   notes: >-
-    Verified mechanically with Lean 4.35.0 (`lake --wfail build`) and standard-axiom checks
-    (`propext`, `Classical.choice`, `Quot.sound` only).
+    Verified mechanically with Lean 4.35.0 (`lake --wfail build Erdos503Lower Solution` and
+    `lake build Challenge`) and `#print axioms` (`propext`, `Classical.choice`, `Quot.sound` only).
 
 fidelity:
   divergences: >-
     The definitions Set.Triplewise, IsIsosceles, Set.IsIsosceles, and theorem declaration
     Erdos503.erdos_503.variants.lower_bound match google-deepmind/formal-conjectures commit
-    fd5737c67684dc91279cdb2d54f7627e5e924b3c verbatim in namespace and type. No hypotheses were
-    added, strengthened, or weakened.
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c verbatim in namespace and type (using the existential
+    witness formulation `∃ m ∈ S, (n + 1).choose 2 ≤ m` from that commit rather than older `sSup S`
+    revisions). No hypotheses were added, strengthened, or weakened. The three additional theorems
+    (lower_bound_plus_one, R6_lower, R8_lower) are local extensions not present in upstream 503.lean.
 
 review:
   status: "self-assessed"
@@ -116,7 +120,9 @@ review:
     - "Drew Garman (statement fidelity audit, packaging, and mechanical verification)"
   notes: >-
     Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks (`lake --wfail build` with 0 errors and 0 warnings) and standard-axiom verification.
+    checks (`lake --wfail build Erdos503Lower Solution` with 0 errors and 0 warnings;
+    `lake build Challenge` compiles cleanly with deliberate `sorry` placeholders) and
+    `#print axioms` reporting only [propext, Classical.choice, Quot.sound].
     No independent human domain-expert mathematical referee has reviewed the proof.
 
 alignment:
